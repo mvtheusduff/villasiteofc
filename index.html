@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vila Tattoo — Blackwork · Fineline · Geek</title>
+<meta name="description" content="Vila Tattoo — 6 anos tatuando em Blackwork, Fineline, Geek e Reformas. Atendimento exclusivo e projeto 100% personalizado.">
+<link rel="icon" type="image/png" href="logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Yuji+Syuku&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0808;
+    --bg-alt: #110d0d;
+    --card: #161010;
+    --line: rgba(255,255,255,0.08);
+    --red: #b3142c;
+    --red-dark: #5c0f1a;
+    --text: #f3f2f0;
+    --muted: #a19b9b;
+    --gradient: linear-gradient(135deg, var(--red), var(--red-dark));
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,.logo{
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  a{ color: inherit; text-decoration: none; }
+  img{ max-width: 100%; display:block; }
+  .container{ max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Bebas Neue', sans-serif; font-size:15px; letter-spacing:0.25em;
+    text-transform:uppercase; color: var(--red); margin-bottom: 18px;
+  }
+  .eyebrow::before{ content:''; width:24px; height:1px; background: var(--gradient); }
+
+  /* ---------- ORIENTAL ACCENTS ---------- */
+  .kanji-mark{
+    position:absolute; z-index:0; pointer-events:none; user-select:none;
+    font-family:'Yuji Syuku', serif; color: var(--red); opacity:0.08; line-height:1;
+    font-size: clamp(200px, 26vw, 420px);
+  }
+  .kanji-mark--sobre{ right: -0.06em; top: -0.12em; }
+  .kanji-mark--portfolio{ left: -0.05em; bottom: -0.18em; opacity:0.06; }
+  .jp-tag{
+    font-family:'Yuji Syuku', serif; font-size:13px; color: var(--muted); opacity:0.7;
+    letter-spacing:0.08em; margin-left:8px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: fixed; top:0; left:0; right:0; z-index: 500;
+    backdrop-filter: blur(14px);
+    background: rgba(8,7,12,0.55);
+    border-bottom: 1px solid var(--line);
+    transition: background .3s ease;
+  }
+  nav.container{
+    display:flex; align-items:center; justify-content:space-between;
+    height: 78px;
+  }
+  .logo{ font-size: 22px; font-weight:700; display:inline-flex; align-items:center; gap:9px; }
+  .logo span{ color: var(--red); }
+  .logo-mark{ height: 34px; width:auto; filter: drop-shadow(0 0 6px rgba(179,20,44,0.35)); }
+  footer .logo-mark{ height: 30px; }
+  .nav-links{ display:flex; gap: 34px; list-style:none; }
+  .nav-links a{
+    font-size: 14px; font-weight:500; color: var(--muted);
+    position:relative; transition: color .25s ease;
+  }
+  .nav-links a:hover{ color: var(--text); }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-6px; width:0; height:1px;
+    background: var(--gradient); transition: width .25s ease;
+  }
+  .nav-links a:hover::after{ width: 100%; }
+  header .logo-mark{ height: 46px; }
+
+  /* ---------- SCROLL PROGRESS ---------- */
+  .scroll-progress{
+    position: fixed; top:0; left:0; height:3px; width:0%; z-index:600;
+    background: var(--gradient); box-shadow: 0 0 10px rgba(179,20,44,0.6);
+  }
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 11px 22px; border-radius: 999px;
+    background: var(--gradient); color:#08070c; font-weight:600; font-size: 13.5px;
+    box-shadow: 0 0 24px rgba(179,20,44,0.20);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .nav-cta:hover{ transform: translateY(-2px); box-shadow: 0 4px 30px rgba(179,20,44,0.32); }
+  .burger{ display:none; flex-direction:column; gap:5px; cursor:pointer; }
+  .burger span{ width:24px; height:2px; background: var(--text); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative; min-height: 100svh; display:flex; align-items:center; justify-content:center;
+    padding-top: 78px; overflow:hidden; text-align:center;
+  }
+  .hero-bg{
+    position:absolute; inset:-40px; z-index:-2;
+    background: url('banner-vila.png') center 62% / cover no-repeat;
+    filter: saturate(1.05);
+    will-change: transform;
+  }
+  .hero-bg::after{
+    content:''; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse at 50% 38%, rgba(8,7,12,0.32) 0%, rgba(8,7,12,0.62) 60%, var(--bg) 100%),
+      linear-gradient(180deg, rgba(8,7,12,0.5) 0%, rgba(8,7,12,0.2) 30%, rgba(8,7,12,0.35) 65%, var(--bg) 100%);
+  }
+  .hero-content{ max-width: 640px; padding: 60px 0 100px; margin: 0 auto; display:flex; flex-direction:column; align-items:center; }
+  .hero h1{
+    font-size: clamp(42px, 7vw, 80px); line-height: 0.98; font-weight:400;
+    margin-bottom: 20px;
+  }
+  .hero h1 .grad{
+    background: var(--gradient); -webkit-background-clip: text; background-clip:text;
+    color: transparent;
+  }
+  .hero p{ font-size: 17px; color: var(--muted); max-width: 460px; margin: 0 auto 34px; line-height:1.6; }
+  .btn-row{ display:flex; flex-wrap:wrap; gap: 16px; justify-content:center; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding: 15px 28px; border-radius: 999px; font-weight:600; font-size:14.5px;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .btn-primary{
+    background: var(--gradient); color:#08070c;
+    box-shadow: 0 0 30px rgba(179,20,44,0.20);
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 6px 34px rgba(179,20,44,0.32); }
+  .btn-ghost{
+    border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,0.03);
+  }
+  .btn-ghost:hover{ border-color: var(--red); background: rgba(179,20,44,0.08); }
+  .scroll-cue{
+    position:absolute; bottom: 36px; left:50%; transform: translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    color: var(--muted); font-size: 11px; letter-spacing:0.2em; text-transform:uppercase;
+  }
+  .scroll-cue .line{ width:1px; height:34px; background: linear-gradient(var(--red), transparent); animation: scrollmove 1.8s ease-in-out infinite; }
+  @keyframes scrollmove{ 0%{ opacity:0; transform: scaleY(0.4); } 50%{ opacity:1; } 100%{ opacity:0; transform: scaleY(1); } }
+
+  section{ padding: 130px 0; position:relative; }
+  .section-head{ max-width: 620px; margin-bottom: 64px; }
+  .section-head h2{ font-size: clamp(30px, 4vw, 44px); font-weight:700; line-height:1.15; }
+  .section-head p{ color: var(--muted); margin-top: 16px; font-size: 15.5px; line-height:1.7; }
+
+  /* reveal */
+  .reveal{ opacity:0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- SOBRE ---------- */
+  #sobre{ background: var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; }
+  #portfolio{ overflow:hidden; }
+  .sobre-grid{ display:grid; grid-template-columns: 0.85fr 1fr; gap: 70px; align-items:center; }
+  .sobre-photo{ position:relative; }
+  .sobre-photo img{
+    border-radius: 18px; aspect-ratio: 4/5; object-fit:cover; object-position: top;
+    border: 1px solid var(--line);
+  }
+  .sobre-photo::before{
+    content:''; position:absolute; inset:-14px; border:1px solid var(--red); opacity:0.35;
+    border-radius: 22px; z-index:-1;
+  }
+  .badge-years{
+    position:absolute; bottom:-22px; right:-22px; background: var(--bg);
+    border:1px solid var(--line); border-radius:16px; padding: 18px 22px; text-align:center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .badge-years b{ font-family:'Bebas Neue',sans-serif; font-size:32px; display:block;
+    background: var(--gradient); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .badge-years span{ font-size: 11px; color: var(--muted); letter-spacing:0.1em; text-transform:uppercase; }
+  .sobre-text h2{ font-size: clamp(28px,3.6vw,40px); font-weight:700; margin-bottom:20px; }
+  .sobre-text p{ color: var(--muted); line-height: 1.8; margin-bottom:16px; font-size:15.5px; }
+  .sobre-text strong{ color: var(--text); }
+  .sobre-tags{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 26px; }
+  .tag{ border:1px solid var(--line); padding:8px 16px; border-radius:999px; font-size:12.5px; color:var(--muted); }
+
+  /* ---------- ESTILOS ---------- */
+  #estilos{ padding: 90px 0 100px; }
+  #estilos .section-head{ margin-bottom: 40px; }
+  .styles-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .style-card{
+    background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 24px 20px;
+    transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    will-change: transform;
+  }
+  .style-card:hover{ border-color: var(--red); background:#1c1212; }
+  .style-icon{
+    width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    background: rgba(179,20,44,0.12); margin-bottom: 16px; color: var(--red);
+  }
+  .style-card h3{ font-size: 16px; margin-bottom: 6px; }
+  .style-card p{ color: var(--muted); font-size: 13px; line-height:1.55; }
+
+  /* ---------- PROCESSO (minimal, final da página) ---------- */
+  .processo-mini{ padding: 64px 0; background: var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .proc-mini-head{ display:flex; align-items:baseline; gap:18px; margin-bottom: 20px; flex-wrap:wrap; }
+  .proc-mini-head .eyebrow{ margin-bottom:0; }
+  .proc-mini-head h3{ font-size: 20px; letter-spacing:0.03em; }
+  .proc-mini-list{ list-style:none; max-width: 760px; }
+  .proc-mini-list li{
+    display:flex; align-items:baseline; gap:18px; padding: 13px 0;
+    border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13.5px; line-height:1.5;
+  }
+  .proc-mini-list li:last-child{ border-bottom:none; }
+  .proc-mini-list li b{
+    font-family:'Bebas Neue',sans-serif; font-size:22px; color: var(--red); min-width: 30px; font-weight:400;
+  }
+  .proc-mini-list li strong{ color: var(--text); font-weight:600; }
+
+  /* ---------- DIFERENCIAIS ---------- */
+  .dif-layout{ display:grid; grid-template-columns: 0.8fr 1.4fr; gap: 50px; align-items:center; }
+  .dif-photo{ position:relative; border-radius:18px; overflow:hidden; border:1px solid var(--line); aspect-ratio: 3/4; }
+  .dif-photo img{ width:100%; height:100%; object-fit:cover; filter:saturate(0.95); }
+  .dif-photo::before{ content:''; position:absolute; inset:-14px; border:1px solid var(--red); opacity:0.3; border-radius:22px; z-index:-1; }
+  .diff-accordion{ display:flex; flex-direction:column; }
+  .diff-item{ border-bottom:1px solid var(--line); }
+  .diff-item:first-child{ border-top:1px solid var(--line); }
+  .diff-toggle{
+    width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px;
+    background:none; border:none; padding:18px 2px; cursor:pointer; text-align:left;
+    font-family:'Inter',sans-serif; color: var(--text);
+  }
+  .diff-toggle-left{ display:flex; align-items:center; gap:16px; }
+  .diff-icon{
+    flex-shrink:0; width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center;
+    background: rgba(255,255,255,0.05); color: var(--muted);
+    transition: background .25s ease, color .25s ease;
+  }
+  .diff-toggle h3{
+    font-family:'Inter',sans-serif; text-transform:none; letter-spacing:0;
+    font-size:15.5px; font-weight:600;
+  }
+  .diff-plus{
+    position:relative; flex-shrink:0; width:26px; height:26px; border-radius:50%;
+    border:1px solid var(--line); transition: transform .3s ease, border-color .3s ease;
+  }
+  .diff-plus::before, .diff-plus::after{
+    content:''; position:absolute; background: var(--muted); transition: background .25s ease;
+  }
+  .diff-plus::before{ top:50%; left:6px; right:6px; height:1px; transform:translateY(-50%); }
+  .diff-plus::after{ left:50%; top:6px; bottom:6px; width:1px; transform:translateX(-50%); }
+  .diff-item.is-open .diff-plus{ transform: rotate(135deg); border-color: var(--red); }
+  .diff-item.is-open .diff-plus::before, .diff-item.is-open .diff-plus::after{ background: var(--red); }
+  .diff-item.is-open .diff-icon{ background: rgba(179,20,44,0.14); color: var(--red); }
+  .diff-panel{ max-height:0; overflow:hidden; transition: max-height .35s ease; }
+  .diff-panel p{ padding: 0 4px 18px 54px; font-size:13.3px; color:var(--muted); line-height:1.6; }
+
+  /* ---------- PORTFOLIO ---------- */
+  .port-tabs{ display:flex; gap:10px; margin-bottom: 34px; flex-wrap:wrap; }
+  .port-tab{
+    padding:9px 18px; border-radius:999px; border:1px solid var(--line); font-size:13px; color:var(--muted); cursor:pointer;
+    transition: all .25s ease; background:none; font-family:'Inter',sans-serif;
+  }
+  .port-tab.active, .port-tab:hover{ border-color: var(--red); color: var(--text); background: rgba(179,20,44,0.1); }
+  .port-carousel-wrap{ position:relative; }
+  .port-grid{
+    display:grid; grid-auto-flow:column; grid-template-rows: repeat(2, 1fr);
+    grid-auto-columns: minmax(240px, 300px); gap: 20px; height: 620px;
+    overflow-x:auto; overflow-y:hidden; scroll-snap-type: x proximity; scroll-behavior:smooth;
+    padding-bottom: 4px; cursor: grab; -ms-overflow-style:none; scrollbar-width:none;
+  }
+  .port-grid.is-dragging{ cursor:grabbing; scroll-snap-type:none; }
+  .port-grid::-webkit-scrollbar{ display:none; }
+  .port-item{
+    scroll-snap-align:start; width:100%; height:100%;
+    border-radius:16px; border:1px solid var(--line);
+    background: linear-gradient(150deg, #171010, #0d0a0a);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+    position:relative; overflow:hidden;
+  }
+  .port-item.is-hidden{ display:none; }
+  .port-arrow{
+    position:absolute; top:50%; translate:0 -50%; z-index:5; width:46px; height:46px; border-radius:50%;
+    background: rgba(10,8,8,0.75); border:1px solid var(--line); color:var(--text);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    transition: border-color .25s ease, background .25s ease; backdrop-filter: blur(6px);
+  }
+  .port-arrow:hover{ border-color: var(--red); background: rgba(179,20,44,0.18); }
+  .port-arrow--prev{ left:-8px; }
+  .port-arrow--next{ right:-8px; }
+  .port-arrow svg{ width:20px; height:20px; }
+  .port-item::before{
+    content:''; position:absolute; inset:0; opacity:0; z-index:1; pointer-events:none;
+    background: radial-gradient(circle at 50% 20%, rgba(179,20,44,0.25), transparent 60%);
+    transition: opacity .3s ease;
+  }
+  .port-item:hover::before{ opacity:1; }
+  .port-photo{ position:relative; width:100%; height:100%; display:block; overflow:hidden; }
+  .port-photo img{
+    width:100%; height:100%; object-fit:cover; transition: transform .5s ease, filter .5s ease;
+    filter: saturate(0.94);
+  }
+  .port-photo:hover img{ transform: scale(1.06); }
+  .port-item--reform{ grid-row: span 2; padding:0; }
+  .reform-compare{ display:flex; flex-direction:column; width:100%; height:100%; }
+  .reform-half{ position:relative; flex:1; overflow:hidden; }
+  .reform-half:first-child{ border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .reform-half img{ width:100%; height:100%; object-fit:cover; display:block; filter: saturate(0.94); }
+  .reform-half span{
+    position:absolute; top:12px; left:12px; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase;
+    background: rgba(10,8,8,0.7); border:1px solid rgba(255,255,255,0.12); padding:5px 11px; border-radius:999px; color:var(--text);
+  }
+  .port-note{ text-align:center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center;
+    background: rgba(5,4,4,0.94); backdrop-filter: blur(6px); padding: 40px;
+  }
+  .lightbox.is-open{ display:flex; }
+  .lightbox img{
+    max-width: min(88vw, 780px); max-height: 84vh; width:auto; height:auto;
+    border-radius: 10px; border:1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    opacity:0; transform: scale(0.97); transition: opacity .25s ease, transform .25s ease;
+  }
+  .lightbox img.is-visible{ opacity:1; transform:none; }
+  .lb-btn{
+    position:absolute; width:48px; height:48px; border-radius:50%; z-index:2;
+    background: rgba(20,16,16,0.7); border:1px solid var(--line); color:var(--text);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .lb-btn:hover{ border-color: var(--red); background: rgba(179,20,44,0.2); }
+  .lb-btn svg{ width:20px; height:20px; }
+  .lb-close{ top:24px; right:24px; }
+  .lb-prev{ left:24px; top:50%; translate:0 -50%; }
+  .lb-next{ right:24px; top:50%; translate:0 -50%; }
+  @media (max-width:640px){ .lb-prev{ left:10px; } .lb-next{ right:10px; } .lb-close{ top:12px; right:12px; } }
+
+  /* ---------- CONTATO / CTA ---------- */
+  #contato{
+    background: linear-gradient(160deg, #1a0d10, #0a0808 60%);
+    border-top:1px solid var(--line);
+    position: relative;
+  }
+  .cta-box{
+    text-align:center; max-width: 640px; margin: 0 auto;
+  }
+  .cta-box h2{ font-size: clamp(30px,4.4vw,48px); font-weight:700; margin-bottom:18px; }
+  .cta-box p{ color: var(--muted); font-size:16px; margin-bottom: 40px; line-height:1.7; }
+  .contact-methods{ display:flex; justify-content:center; gap: 16px; flex-wrap:wrap; margin-top: 44px; }
+  .contact-card{
+    border:1px solid var(--line); border-radius:16px; padding: 20px 26px; min-width:210px;
+    background: rgba(255,255,255,0.02); transition: border-color .25s ease, transform .25s ease;
+  }
+  .contact-card:hover{ border-color: var(--red); transform: translateY(-4px); }
+  .contact-card span{ display:block; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .contact-card b{ font-size: 14.5px; font-weight:600; }
+
+  footer{
+    border-top:1px solid var(--line); padding: 36px 0; text-align:center;
+    color: var(--muted); font-size:13px;
+  }
+  footer .logo{ font-size:16px; margin-bottom: 6px; display:inline-block; }
+  footer .credit{ margin-top:10px; font-size:11px; color: var(--muted); opacity:0.6; letter-spacing:0.06em; }
+  footer .credit a{ color: var(--red); }
+
+  /* ---------- FLOATING WHATSAPP ---------- */
+  .float-wa{
+    position: fixed; bottom: 26px; right: 26px; z-index: 400;
+    width: 58px; height:58px; border-radius:50%;
+    background: linear-gradient(135deg,#25D366,#128C7E);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.45);
+    animation: float 3s ease-in-out infinite;
+    opacity:1; transition: opacity .4s ease;
+  }
+  .float-wa.is-hidden{ opacity:0; pointer-events:none; }
+  .float-wa svg{ width:28px; height:28px; fill:#fff; }
+  @keyframes float{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-6px);} }
+
+  @media (max-width: 980px){
+    .nav-links, .nav-cta{ display:none; }
+    .burger{ display:flex; }
+    .sobre-grid{ grid-template-columns: 1fr; }
+    .dif-layout{ grid-template-columns: 1fr; }
+    .dif-photo{ aspect-ratio: 16/9; }
+    .styles-grid{ grid-template-columns: repeat(2,1fr); }
+    .port-grid{ height: 460px; grid-auto-columns: minmax(190px, 220px); }
+    .badge-years{ right: 10px; }
+  }
+  @media (max-width: 560px){
+    .styles-grid{ grid-template-columns: 1fr; }
+    .hero-content{ padding-bottom: 70px; }
+    .port-grid{ height: 380px; grid-auto-columns: minmax(160px, 180px); gap:12px; }
+    .port-arrow{ width:38px; height:38px; }
+    .diff-panel p{ padding-left: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header>
+  <nav class="container">
+    <a href="#top" class="logo"><img class="logo-mark" src="logo-mark.png" alt="Vila Tattoo"></a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#estilos">Estilos</a></li>
+      <li><a href="#processo">Processo</a></li>
+      <li><a href="#diferenciais">Diferenciais</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="nav-cta" href="https://wa.me/5521979797465?text=Ol%C3%A1%2C%20Vila!%20Quero%20agendar%20uma%20tatuagem." target="_blank" rel="noopener">Agendar horário</a>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">Vila Tattoo · Rio de Janeiro</div>
+      <h1>Jorrando arte  <span class="grad">na pele.</span></h1>
+      <p>Especialista nos estilos blackwork, geek e reformas. Transformando a sua ideia em arte na pele com um olhar aguçado sobre o seu projeto.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://wa.me/5521979797465?text=Ol%C3%A1%2C%20Vila!%20Quero%20agendar%20uma%20tatuagem." target="_blank" rel="noopener">Agendar meu horário</a>
+        <a class="btn btn-ghost" href="#portfolio">Ver portfólio</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Role</span><div class="line"></div></div>
+</section>
+
+<section id="sobre">
+  <span class="kanji-mark kanji-mark--sobre" aria-hidden="true">龍</span>
+  <div class="container sobre-grid">
+    <div class="sobre-photo reveal">
+      <img src="vila1.jpg" alt="Vila, tatuador">
+      <div class="badge-years"><b>6+</b><span>Anos de ofício</span></div>
+    </div>
+    <div class="sobre-text reveal">
+      <div class="eyebrow">Sobre o artista</div>
+      <h2>Prazer, eu sou o <strong>Vila</strong>.</h2>
+      <p>Há <strong>mais de 6 anos</strong> transformando ideias em arte na pele. Especialista em <strong>Blackwork</strong>, também desenvolvo projetos autorais, tattoos <strong>geek/anime</strong>, <strong>reformas e coberturas</strong>.</p>
+      <p>Acredito que uma boa tatuagem vai além do desenho: ela precisa conversar com a anatomia, ter presença, personalidade e envelhecer bem. Meu objetivo é criar peças únicas, com impacto visual e identidade em cada detalhe.</p>
+      <div class="sobre-tags">
+        <span class="tag">@vila.tattoox</span>
+        <span class="tag">Projeto personalizado</span>
+        <span class="tag">Atendimento exclusivo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="estilos">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">O que eu tatuo</div>
+      <h2>Estilos que trabalho</h2>
+      <p>Cada estilo pede sua própria técnica — encontro a que veste melhor a sua ideia, com cuidado em cada traço.</p>
+    </div>
+    <div class="styles-grid">
+      <div class="style-card reveal">
+        <div class="style-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2C7 2 5 6 5 10c0 4 3 6 3 9h8c0-3 3-5 3-9 0-4-2-8-7-8z"/><path d="M9 21h6"/><circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/></svg>
+        </div>
+        <h3>Blackwork</h3>
+        <p>Traço cheio, alto contraste e composições ousadas que exploram todo o peso do preto sólido.</p>
+      </div>
+      <div class="style-card reveal">
+        <div class="style-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21c6-1 9-4 9-10 0-4-2-6-2-6s5 0 7 5c2 5-1 9-5 11"/></svg>
+        </div>
+        <h3>Fineline</h3>
+        <p>Linhas finas e delicadas, minimalismo e precisão para peças discretas e atemporais.</p>
+      </div>
+      <div class="style-card reveal">
+        <div class="style-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="11" rx="3"/><circle cx="8.5" cy="12.5" r="1.4"/><circle cx="15.5" cy="12.5" r="1.4"/><path d="M9 4l1.5 3M15 4l-1.5 3"/></svg>
+        </div>
+        <h3>Geek</h3>
+        <p>Games, animes e cultura pop reinterpretados em traços autorais — sua fandom, sua pele.</p>
+      </div>
+      <div class="style-card reveal">
+        <div class="style-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
+        </div>
+        <h3>Reformas</h3>
+        <p>Cobertura e reconstrução de tatuagens antigas, devolvendo força e significado ao desenho.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="diferenciais">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Por que tatuar comigo</div>
+      <h2>Diferenciais</h2>
+    </div>
+    <div class="dif-layout">
+      <div class="dif-photo reveal"><img src="vilafoto.jpg" alt="Vila tatuando em seu estúdio" loading="lazy"></div>
+      <div class="diff-accordion">
+        <div class="diff-item is-open reveal">
+          <button class="diff-toggle" aria-expanded="false">
+            <span class="diff-toggle-left">
+              <span class="diff-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+              <h3>Atendimento exclusivo</h3>
+            </span>
+            <span class="diff-plus" aria-hidden="true"></span>
+          </button>
+          <div class="diff-panel"><p>Um cliente por vez, atenção total do início ao fim.</p></div>
+        </div>
+        <div class="diff-item reveal">
+          <button class="diff-toggle" aria-expanded="false">
+            <span class="diff-toggle-left">
+              <span class="diff-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+              <h3>Dois endereços no Rio</h3>
+            </span>
+            <span class="diff-plus" aria-hidden="true"></span>
+          </button>
+          <div class="diff-panel"><p>Atendo na <strong style="color:var(--text)">Barra da Tijuca</strong> e em <strong style="color:var(--text)">Santa Cruz</strong> — escolha o estúdio mais perto de você para tatuar.</p></div>
+        </div>
+        <div class="diff-item reveal">
+          <button class="diff-toggle" aria-expanded="false">
+            <span class="diff-toggle-left">
+              <span class="diff-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></span>
+              <h3>Projeto personalizado</h3>
+            </span>
+            <span class="diff-plus" aria-hidden="true"></span>
+          </button>
+          <div class="diff-panel"><p>Nenhum desenho é repetido — cada peça é única para você.</p></div>
+        </div>
+        <div class="diff-item reveal">
+          <button class="diff-toggle" aria-expanded="false">
+            <span class="diff-toggle-left">
+              <span class="diff-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M3 12h18"/></svg></span>
+              <h3>Ambiente climatizado</h3>
+            </span>
+            <span class="diff-plus" aria-hidden="true"></span>
+          </button>
+          <div class="diff-panel"><p>Conforto garantido durante toda a sessão, por mais longa que seja.</p></div>
+        </div>
+        <div class="diff-item reveal">
+          <button class="diff-toggle" aria-expanded="false">
+            <span class="diff-toggle-left">
+              <span class="diff-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v6a8 8 0 0 1-16 0V4z"/><path d="M9 21h6M12 18v3"/></svg></span>
+              <h3>Materiais descartáveis</h3>
+            </span>
+            <span class="diff-plus" aria-hidden="true"></span>
+          </button>
+          <div class="diff-panel"><p>Agulhas, tubos e insumos 100% descartáveis e lacrados.</p></div>
+        </div>
+        <div class="diff-item reveal">
+          <button class="diff-toggle" aria-expanded="false">
+            <span class="diff-toggle-left">
+              <span class="diff-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></span>
+              <h3>Biossegurança</h3>
+            </span>
+            <span class="diff-plus" aria-hidden="true"></span>
+          </button>
+          <div class="diff-panel"><p>Protocolos rígidos de higienização e esterilização em cada etapa.</p></div>
+        </div>
+        <div class="diff-item reveal">
+          <button class="diff-toggle" aria-expanded="false">
+            <span class="diff-toggle-left">
+              <span class="diff-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/></svg></span>
+              <h3>Premiações</h3>
+            </span>
+            <span class="diff-plus" aria-hidden="true"></span>
+          </button>
+          <div class="diff-panel"><p>Trabalho reconhecido dentro e fora da cena da tatuagem.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <span class="kanji-mark kanji-mark--portfolio" aria-hidden="true">彫</span>
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Trabalhos<span class="jp-tag">作品</span></div>
+      <h2>Portfólio</h2>
+      <p>Alguns dos meus trabalhos autorais no estilo blackwork, geek, fineline e reformas/coberturas.</p>
+    </div>
+    <div class="port-tabs">
+      <div class="port-tab active" data-filter="all">Todos</div>
+      <div class="port-tab" data-filter="blackwork">Blackwork</div>
+      <div class="port-tab" data-filter="fineline">Fineline</div>
+      <div class="port-tab" data-filter="geek">Geek</div>
+      <div class="port-tab" data-filter="reformas">Reformas</div>
+    </div>
+    <div class="port-carousel-wrap">
+      <button class="port-arrow port-arrow--prev" id="portPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="port-arrow port-arrow--next" id="portNext" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+    <div class="port-grid" id="portGrid">
+      <div class="port-item reveal" data-cat="blackwork">
+        <a class="port-photo lb-trigger" href="portfolio/blackwork-anubis.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/blackwork-anubis.jpg" alt="Tatuagem blackwork de Anúbis egípcio na perna - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="blackwork">
+        <a class="port-photo lb-trigger" href="portfolio/blackwork-polvo.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/blackwork-polvo.jpg" alt="Tatuagem blackwork de polvo no antebraço - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="blackwork">
+        <a class="port-photo lb-trigger" href="portfolio/blackwork-shinobi.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/blackwork-shinobi.jpg" alt="Tatuagem blackwork de shinobi no antebraço - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="blackwork">
+        <a class="port-photo lb-trigger" href="portfolio/blackwork-leao.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/blackwork-leao.jpg" alt="Tatuagem blackwork de leão rugindo no braço - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="blackwork">
+        <a class="port-photo lb-trigger" href="portfolio/blackwork-coruja.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/blackwork-coruja.jpg" alt="Tatuagem blackwork de coruja no antebraço - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="blackwork">
+        <a class="port-photo lb-trigger" href="portfolio/blackwork-onca.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/blackwork-onca.jpg" alt="Tatuagem blackwork de onça em dotwork no braço - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="blackwork">
+        <a class="port-photo lb-trigger" href="portfolio/blackwork-odin.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/blackwork-odin.jpg" alt="Tatuagem blackwork de Odin com corvos no antebraço - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="blackwork">
+        <a class="port-photo lb-trigger" href="portfolio/blackwork-flores.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/blackwork-flores.jpg" alt="Tatuagem blackwork de flores na perna - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="geek">
+        <a class="port-photo lb-trigger" href="portfolio/geek-coringa.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/geek-coringa.jpg" alt="Tatuagem geek do Coringa no antebraço - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="geek">
+        <a class="port-photo lb-trigger" href="portfolio/geek-anime-rosa.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/geek-anime-rosa.jpg" alt="Tatuagem geek estilo anime com rosa na perna - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="geek">
+        <a class="port-photo lb-trigger" href="portfolio/geek-vegeta.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/geek-vegeta.jpg" alt="Tatuagem geek do Vegeta, Dragon Ball, no ombro - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="blackwork">
+        <a class="port-photo lb-trigger" href="portfolio/blackwork-coruja-coracao.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/blackwork-coruja-coracao.jpg" alt="Tatuagem blackwork de coruja em formato de coração - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="fineline">
+        <a class="port-photo lb-trigger" href="portfolio/fineline-peixe.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/fineline-peixe.jpg" alt="Tatuagem fineline de peixe betta na lateral do tronco - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="fineline">
+        <a class="port-photo lb-trigger" href="portfolio/fineline-rosas.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/fineline-rosas.jpg" alt="Tatuagem fineline de flores com datas e borboleta no antebraço - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="fineline">
+        <a class="port-photo lb-trigger" href="portfolio/fineline-mae.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/fineline-mae.jpg" alt="Tatuagem fineline com escrita 'mãe' e flor no antebraço - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="fineline">
+        <a class="port-photo lb-trigger" href="portfolio/fineline-bck.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/fineline-bck.jpg" alt="Tatuagem fineline de flores nas costas - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="fineline">
+        <a class="port-photo lb-trigger" href="portfolio/fineline-sla.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/fineline-sla.jpg" alt="Tatuagem fineline de água-viva com escrita 'Dharma' na perna - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="fineline">
+        <a class="port-photo lb-trigger" href="portfolio/fineline-aranha.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/fineline-aranha.jpg" alt="Tatuagem fineline de aranha rasgando a pele na lateral do abdômen - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="geek">
+        <a class="port-photo lb-trigger" href="portfolio/geek-dragao.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/geek-dragao.jpg" alt="Tatuagem geek de dragão estilo anime no peito e ombro - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="geek">
+        <a class="port-photo lb-trigger" href="portfolio/geek-anime1.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/geek-anime1.jpg" alt="Tatuagem geek de personagem anime no antebraço - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="geek">
+        <a class="port-photo lb-trigger" href="portfolio/geek-bleach.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/geek-bleach.jpg" alt="Tatuagem geek do Ichigo (Bleach) com máscara hollow no antebraço - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="geek">
+        <a class="port-photo lb-trigger" href="portfolio/geek-kaneki.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/geek-kaneki.jpg" alt="Tatuagem geek do Kaneki (Tokyo Ghoul) na perna - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="geek">
+        <a class="port-photo lb-trigger" href="portfolio/geek-solo-leveling.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/geek-solo-leveling.jpg" alt="Tatuagem geek inspirada em anime no braço - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item reveal" data-cat="geek">
+        <a class="port-photo lb-trigger" href="portfolio/geek-onepiece.jpg" target="_blank" rel="noopener">
+          <img src="portfolio/geek-onepiece.jpg" alt="Tatuagem geek do Zoro (One Piece) na perna - Vila Tattoo" loading="lazy">
+        </a>
+      </div>
+      <div class="port-item port-item--reform reveal" data-cat="reformas">
+        <div class="reform-compare">
+          <a class="reform-half lb-trigger" href="portfolio/reforma-1-antes.jpg"><img src="portfolio/reforma-1-antes.jpg" alt="Antes da reforma de tatuagem - extensão de peça no braço" loading="lazy"><span>Antes</span></a>
+          <a class="reform-half lb-trigger" href="portfolio/reforma-1-depois.jpg"><img src="portfolio/reforma-1-depois.jpg" alt="Depois da reforma de tatuagem - peça finalizada no braço" loading="lazy"><span>Depois</span></a>
+        </div>
+      </div>
+      <div class="port-item port-item--reform reveal" data-cat="reformas">
+        <div class="reform-compare">
+          <a class="reform-half lb-trigger" href="portfolio/reforma-2-antes.jpg"><img src="portfolio/reforma-2-antes.jpg" alt="Antes da reforma de tatuagem - tattoo 'família' desbotada no antebraço" loading="lazy"><span>Antes</span></a>
+          <a class="reform-half lb-trigger" href="portfolio/reforma-2-depois.jpg"><img src="portfolio/reforma-2-depois.jpg" alt="Depois da reforma de tatuagem - guerreiro espartano cobrindo o antebraço" loading="lazy"><span>Depois</span></a>
+        </div>
+      </div>
+    </div>
+    </div>
+    <p class="port-note">Mais reformas e coberturas em breve.</p>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="container cta-box">
+    <div class="eyebrow" style="justify-content:center">Vamos criar sua próxima tatuagem</div>
+    <h2 class="reveal">Sua ideia merece um projeto <span style="background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent">à altura</span>.</h2>
+    <p class="reveal">Vamos trocar uma ideia sobre o seu projeto e alinhar juntos para termos o melhor desempenho na sua tatuagem.</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-primary" href="https://wa.me/5521979797465?text=Ol%C3%A1%2C%20Vila!%20Quero%20agendar%20uma%20tatuagem." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn btn-ghost" href="https://instagram.com/vila.tattoox" target="_blank" rel="noopener">Ver Instagram</a>
+    </div>
+    <div class="contact-methods">
+      <div class="contact-card reveal"><span>WhatsApp</span><b>(21) 97979-7465</b></div>
+      <div class="contact-card reveal"><span>Instagram</span><b>@vila.tattoox</b></div>
+      <div class="contact-card reveal"><span>E-mail</span><b>matheusvila021@gmail.com</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="processo" class="processo-mini">
+  <div class="container">
+    <div class="proc-mini-head reveal">
+      <span class="eyebrow">Como funciona</span>
+      <h3>Processo de atendimento</h3>
+    </div>
+    <ol class="proc-mini-list">
+      <li class="reveal"><b>01</b><span><strong>Contato</strong> — você chama no WhatsApp e conta sua ideia, referências e onde deseja tatuar.</span></li>
+      <li class="reveal"><b>02</b><span><strong>Briefing</strong> — alinhamos estilo, tamanho, local do corpo e orçamento.</span></li>
+      <li class="reveal"><b>03</b><span><strong>Criação</strong> — desenvolvo o projeto autoral e exclusivo, sob medida.</span></li>
+      <li class="reveal"><b>04</b><span><strong>Sessão</strong> — dia da tatuagem, ambiente climatizado e biossegurança total.</span></li>
+      <li class="reveal"><b>05</b><span><strong>Pós-tattoo</strong> — orientações de cicatrização e acompanhamento até a cura.</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <a href="#top" class="logo"><img class="logo-mark" src="logo-mark.png" alt="">VILA<span style="color:var(--red)">.</span></a>
+    <p>&copy; <span id="year"></span> Vila Tattoo — Todos os direitos reservados.</p>
+    <p class="credit">Site criado por <a href="#" rel="noopener">DVF Tech</a></p>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5521979797465?text=Ol%C3%A1%2C%20Vila!%20Quero%20agendar%20uma%20tatuagem." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.699 4.612 1.902 6.481L4 29l7.7-1.868A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3zm0 21.8c-2.03 0-3.92-.594-5.51-1.617l-.395-.25-4.575 1.11 1.128-4.463-.26-.408A9.77 9.77 0 0 1 6.2 15c0-5.404 4.397-9.8 9.801-9.8 5.403 0 9.8 4.396 9.8 9.8 0 5.403-4.397 9.8-9.8 9.8zm5.373-7.34c-.294-.147-1.74-.858-2.01-.956-.27-.098-.466-.147-.662.147-.196.294-.76.956-.932 1.152-.171.196-.343.22-.637.073-.294-.147-1.242-.458-2.365-1.462-.874-.78-1.464-1.744-1.636-2.038-.171-.294-.018-.453.129-.6.132-.132.294-.343.441-.514.147-.171.196-.294.294-.49.098-.196.049-.368-.024-.514-.073-.147-.662-1.596-.908-2.186-.239-.573-.482-.496-.662-.505-.171-.008-.368-.01-.564-.01-.196 0-.514.073-.784.368-.27.294-1.03 1.007-1.03 2.456s1.055 2.85 1.202 3.046c.147.196 2.077 3.172 5.032 4.448.703.303 1.251.484 1.679.62.706.225 1.348.193 1.856.117.566-.085 1.74-.712 1.985-1.4.245-.688.245-1.278.171-1.4-.073-.123-.269-.196-.563-.343z"/></svg>
+</a>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const burger = document.getElementById('burger');
+  const navLinks = document.querySelector('.nav-links');
+  burger.addEventListener('click', () => {
+    navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+    navLinks.style.cssText += 'position:fixed;top:78px;left:0;right:0;background:#0f0d16;flex-direction:column;padding:26px 24px;border-bottom:1px solid rgba(255,255,255,0.08);gap:20px;';
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if(window.innerWidth <= 980) navLinks.style.display = 'none'; }));
+
+  const tabs = document.querySelectorAll('.port-tab');
+  const portItems = document.querySelectorAll('#portGrid .port-item');
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const filter = tab.dataset.filter;
+    portItems.forEach(item => {
+      const show = filter === 'all' || item.dataset.cat === filter;
+      item.classList.toggle('is-hidden', !show);
+    });
+    document.getElementById('portGrid').scrollTo({ left: 0, behavior: 'smooth' });
+  }));
+
+  /* ---- staggered scroll reveal ---- */
+  document.querySelectorAll('.styles-grid, .diff-accordion, .port-grid, .proc-mini-list, .contact-methods').forEach(group => {
+    Array.from(group.children).forEach((child, i) => {
+      child.style.transitionDelay = Math.min(i, 8) * 65 + 'ms';
+    });
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ---- header on scroll + hero parallax + progress bar + wa fade ---- */
+  const heroBg = document.querySelector('.hero-bg');
+  const heroHeight = () => window.innerHeight;
+  const scrollProgress = document.getElementById('scrollProgress');
+  const floatWa = document.querySelector('.float-wa');
+  window.addEventListener('scroll', () => {
+    const header = document.querySelector('header');
+    header.style.background = window.scrollY > 40 ? 'rgba(8,7,12,0.85)' : 'rgba(8,7,12,0.55)';
+    if (window.scrollY < heroHeight()) {
+      heroBg.style.transform = `translateY(${window.scrollY * 0.25}px)`;
+    }
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    scrollProgress.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + '%';
+    const nearBottom = max - doc.scrollTop < 260;
+    floatWa.classList.toggle('is-hidden', nearBottom);
+  }, { passive: true });
+
+  /* ---- animated years counter ---- */
+  const badgeNum = document.querySelector('.badge-years b');
+  if (badgeNum) {
+    const target = 6;
+    badgeNum.textContent = '0+';
+    const badgeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        let n = 0;
+        const id = setInterval(() => {
+          n++; badgeNum.textContent = n + '+';
+          if (n >= target) clearInterval(id);
+        }, 110);
+        badgeObserver.unobserve(e.target);
+      });
+    }, { threshold: 0.6 });
+    badgeObserver.observe(document.querySelector('.badge-years'));
+  }
+
+  /* ---- portfolio carousel: arrows + drag to scroll ---- */
+  const portGrid = document.getElementById('portGrid');
+  const portPrev = document.getElementById('portPrev');
+  const portNext = document.getElementById('portNext');
+  const scrollStep = () => Math.min(portGrid.clientWidth * 0.7, 640);
+  portPrev.addEventListener('click', () => portGrid.scrollBy({ left: -scrollStep(), behavior: 'smooth' }));
+  portNext.addEventListener('click', () => portGrid.scrollBy({ left: scrollStep(), behavior: 'smooth' }));
+
+  let isDown = false, startX = 0, startScroll = 0, dragged = false;
+  portGrid.addEventListener('mousedown', (e) => {
+    isDown = true; dragged = false; portGrid.classList.add('is-dragging');
+    startX = e.pageX; startScroll = portGrid.scrollLeft;
+  });
+  window.addEventListener('mouseup', () => { isDown = false; portGrid.classList.remove('is-dragging'); });
+  portGrid.addEventListener('mouseleave', () => { isDown = false; portGrid.classList.remove('is-dragging'); });
+  portGrid.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const delta = e.pageX - startX;
+    if (Math.abs(delta) > 4) dragged = true;
+    portGrid.scrollLeft = startScroll - delta;
+  });
+  portGrid.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+  portGrid.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      portGrid.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  /* ---- lightbox carousel ---- */
+  const triggers = Array.from(document.querySelectorAll('.lb-trigger'));
+  const gallery = triggers.map(t => ({ src: t.getAttribute('href'), alt: t.querySelector('img')?.alt || '' }));
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  let lbIndex = 0;
+
+  function openLightbox(i) {
+    lbIndex = i;
+    showLbImage();
+    lightbox.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+  function showLbImage() {
+    lbImg.classList.remove('is-visible');
+    const item = gallery[lbIndex];
+    lbImg.src = item.src;
+    lbImg.alt = item.alt;
+    requestAnimationFrame(() => lbImg.classList.add('is-visible'));
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+  function lbNextImg() { lbIndex = (lbIndex + 1) % gallery.length; showLbImage(); }
+  function lbPrevImg() { lbIndex = (lbIndex - 1 + gallery.length) % gallery.length; showLbImage(); }
+
+  triggers.forEach((t, i) => t.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (dragged) return;
+    openLightbox(i);
+  }));
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbNext').addEventListener('click', lbNextImg);
+  document.getElementById('lbPrev').addEventListener('click', lbPrevImg);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  window.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') lbNextImg();
+    if (e.key === 'ArrowLeft') lbPrevImg();
+  });
+
+  /* ---- diferenciais accordion ---- */
+  document.querySelectorAll('.diff-item').forEach(item => {
+    const toggle = item.querySelector('.diff-toggle');
+    const panel = item.querySelector('.diff-panel');
+    if (item.classList.contains('is-open')) {
+      toggle.setAttribute('aria-expanded', 'true');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    }
+    toggle.addEventListener('click', () => {
+      const open = item.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.style.maxHeight = open ? panel.scrollHeight + 'px' : null;
+    });
+  });
+
+  /* ---- subtle 3D tilt on style cards ---- */
+  document.querySelectorAll('.style-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const rx = ((e.clientY - rect.top - rect.height / 2) / rect.height) * -7;
+      const ry = ((e.clientX - rect.left - rect.width / 2) / rect.width) * 7;
+      card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+</script>
+
+</body>
+</html>
